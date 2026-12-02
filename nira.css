@@ -1,5 +1,5 @@
 /* Sunshine: illustrated study assistant */
-.nsvg{display:block;width:100%;height:100%;--sk:#c98d64;--skd:#a8694a;--hr:#1c1830;--hr2:#3d3659;--sa:#0e8a6c;--sa2:#0a6b54;--sg:#f2c14e;--bl:#7b1e3d}
+.nsvg{display:block;width:100%;height:100%;--sk:#c98d64;--skd:#a8694a;--hr:#1c1830;--hr2:#3d3659;--sa:#c1121f;--sa2:#8d0b17;--sg:#f2c14e;--bl:#6e0d25}
 .nsvg .nsk{fill:var(--sk)}.nsvg .nhr{fill:var(--hr)}.nsvg .nsa{fill:var(--sa)}.nsvg .nsa2{fill:var(--sa2)}.nsvg .nbl{fill:var(--bl)}.nsvg .ngd{fill:var(--sg)}
 .nsvg .lid{fill:var(--sk);transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:nblink 5s infinite}
 @keyframes nblink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
@@ -43,3 +43,5 @@
 .qh .chip[data-ask]{margin-left:auto}
 @media print{.nsel,#nask{display:none!important}}
 .qh{align-items:center}.qh .pill{align-self:center}
+.ndot{display:none!important}
+.nask-d{margin:6px 0;font-size:13px;color:var(--mute)}.nask-d summary{cursor:pointer}
