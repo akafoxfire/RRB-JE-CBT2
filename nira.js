@@ -84,8 +84,10 @@ const NTK=Object.keys(NTERMS).sort((a,b)=>b.length-a.length);
 const nMix=t=>{let x=t;NTK.forEach(k=>{x=x.split(k).join(NTERMS[k])});return x};
 async function nHindi(t){try{const j=await nJSON("https://api.mymemory.translated.net/get?langpair=en|hi&q="+nEnc(nCut(t,480)));const x=j.responseData&&j.responseData.translatedText;return x&&!/MYMEMORY|QUERY LENGTH/i.test(x)?nMix(x):null}catch(e){return null}}
 /* hint = {en, hi, ans}: PYQ ka apna likha explanation ho to wahi pehle */
+let nLastQ="";
+const nAIbtn='<div class="nask-l"><button class="btn p" data-nx="gai">🤖 Google AI se poora jawab</button></div>';
 async function nAsk(text,hint){
-  text=nCut(text,400);if(!text)return;sfx("pop");
+  text=nCut(text,400);if(!text)return;nLastQ=text;sfx("pop");
   const ans=hint&&hint.ans?`<p class="nask-a">✅ Sahi jawab: <b>${nEsc(hint.ans)}</b></p>`:"";
   const q=`<blockquote>${nEsc(text)}</blockquote>`;
   nModal("Sunshine samjha rahi hai",q+ans+'<p class="nask-w" id="nwait">Internet se dhoondh rahi hoon... 🔍</p>');
@@ -93,8 +95,8 @@ async function nAsk(text,hint){
   if(!hi&&!en){const w=await nWiki(hint&&hint.key||text);if(w){en=w.text;src=`<p class="nask-src">Source: <a target="_blank" rel="noopener" href="${w.url}">Wikipedia · ${nEsc(w.title)}</a>. Chhota summary hai, apne notes se mila lena.</p>`}}
   if(!hi&&en)hi=await nHindi(en);
   const box=nq("#nwait");if(!box||!nq("#nask"))return;
-  if(!hi&&!en){box.outerHTML=`<p class="nask-w">Is baar mujhe jawab nahi mila. Aap chahein to <a target="_blank" rel="noopener" href="${nGoogle(text)}">Google par dekh lein</a>.</p>`;return}
-  box.outerHTML=`<div class="nask-s"><b>📘 Samjhiye</b><p lang="hi">${nEsc(hi||en)}</p></div>${hi&&en?`<details class="nask-d"><summary>English text</summary><p>${nEsc(en)}</p></details>`:""}${src}`}
+  if(!hi&&!en){box.outerHTML=`<p class="nask-w">Is baar mujhe jawab nahi mila. Aap chahein to <a target="_blank" rel="noopener" href="${nGoogle(text)}">Google par dekh lein</a>.</p>${nAIbtn}`;return}
+  box.outerHTML=`<div class="nask-s"><b>📘 Samjhiye</b><p lang="hi">${nEsc(hi||en)}</p></div>${hi&&en?`<details class="nask-d"><summary>English text</summary><p>${nEsc(en)}</p></details>`:""}${src}${nAIbtn}`}
 function nAskBox(pre){nModal("Ask a doubt",`<p>Koi topic, term ya question likho. Main internet se dhoondhkar Hindi mein samjhaungi (technical terms English mein).</p><textarea id="naskq" rows="3" placeholder="e.g. What is Schmitt trigger?">${nEsc(pre||"")}</textarea><div class="nask-l"><button class="btn p" data-nx="go-ask">✨ Samjhao</button><button class="btn" data-nx="clip">📋 Use copied text</button></div><p class="nask-src">Tip: copy text from a PDF in another tab, come back here and tap "Use copied text".</p>`);const t=nq("#naskq");t&&t.focus()}
 /* PYQ */
 function nPYQ(id){const x=(window.PQ||PQ||[]).find(y=>y.i==id);if(!x)return;
@@ -113,6 +115,8 @@ document.addEventListener("click",e=>{
   const qa=e.target.closest&&e.target.closest("[data-nqa]");if(qa){const q=NQZ[nQi],ok=+qa.dataset.nqa==q[2];nq("#nqr").innerHTML=(ok?"✅ Correct!":"❌ Answer: <b>"+nEsc(q[1][q[2]])+"</b>")+' <button class="btn p" data-nx="quiz">Next question</button>';sfx(ok?"ok":"pop");return}
   const b=e.target.closest&&e.target.closest("[data-nx]");if(!b)return;const k=b.dataset.nx;
   if(k=="close"){nCloseAsk();return}
+  if(k=="gai"){const u="https://www.google.com/search?udm=50&q="+nEnc(nLastQ+" (Hindi mein samjhao, technical terms English mein)");
+    if(innerWidth<700)window.open(u,"_blank");else{const w=Math.min(520,screen.availWidth*.4),h=screen.availHeight*.92;window.open(u,"sunshine_ai","popup=yes,width="+w+",height="+h+",left="+(screen.availLeft+screen.availWidth-w-8)+",top="+(screen.availTop+30))}return}
   if(k=="ask")nAskBox();else if(k=="next")nNext();else if(k=="prog")nProg();else if(k=="quiz")nQuiz();
   else if(k=="f25"){focusStart("25");nq("#npanel")&&nq("#npanel").classList.remove("on")}
   else if(k=="go-ask"){const t=nq("#naskq");t&&t.value.trim()&&nAsk(t.value,null)}
