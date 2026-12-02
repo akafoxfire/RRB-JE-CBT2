@@ -38,8 +38,8 @@ function niraAns(){}
 function niraStop(){const e=$("#nira");if(e)e.remove()}
 const NSTEPS=[
 {t:"Hello, I'm Sunshine ☀️",h:`<p>Hi <b>${nName()}</b>! I'm the little light on your study table.</p><p>Every great journey has someone cheering from the side, and today that is me. 💛</p>`},
-{t:"Your dream has a seat reserved",h:`<p>One day you'll wear that <b>Railway JE</b> ID card, and this page will be where it quietly began.</p><ul><li>📚 Syllabus tracker, 74 topics</li><li>📝 PYQs with explanations, just tap <b>Ask Sunshine</b></li><li>➗ Formulas, numericals and mock tracker</li></ul>`},
-{t:"Let's do this together",h:`<ol><li>Study one topic. Mark it <b>Complete</b>.</li><li>Stuck? Select any text and tap <b>Ask Sunshine</b>. I'll explain it in simple Hindi.</li><li>Tired? Come back, I'll be right here. Always.</li></ol><p>Sign in with Google so I can remember you by name. 🌸</p>`}];
+{t:"Your dream has a seat reserved",h:`<p>One day you'll wear that <b>Railway JE</b> ID card, and this page will be where it quietly began.</p><ul><li>📚 Syllabus tracker, 74 topics</li><li>📝 PYQs with explanations, just tap <b>Ask Google AI</b></li><li>➗ Formulas, numericals and mock tracker</li></ul>`},
+{t:"Let's do this together",h:`<ol><li>Study one topic. Mark it <b>Complete</b>.</li><li>Stuck? Select any text and tap <b>Ask Google AI</b>. You'll get a simple Hindi explanation.</li><li>Tired? Come back, I'll be right here. Always.</li></ol><p>Sign in with Google so I can remember you by name. 🌸</p>`}];
 function nRender(){const el=$("#nintro");if(!el)return;const d=NSTEPS[nStep],last=nStep==NSTEPS.length-1;
 el.innerHTML=`<div class="nic" role="dialog" aria-modal="true" aria-label="Meet Sunshine"><div class="nip">${nSVG("0 8 200 242")}</div><div class="nbody"><div class="ndots">${NSTEPS.map((_,i)=>`<i class="${i==nStep?"on":""}"></i>`).join("")}</div><h3>${d.t}</h3>${d.h}<div class="ncta">${nStep?'<button class="btn" data-nx="back">← Back</button>':""}${last?'<button class="btn p" data-nx="go">Start studying →</button><button class="btn" data-nx="skip">Close</button>':'<button class="btn p" data-nx="step">Next →</button><button class="btn" data-nx="skip">Skip intro</button>'}</div></div></div>`;
 const c=el.querySelector(".nic");c.classList.add("speaking");setTimeout(()=>c.classList.remove("speaking"),1500)}
@@ -49,7 +49,7 @@ function focusTick(){const f=window.nFocus;if(!f)return;const left=f.end-Date.no
 function focusStart(m){if(m=="0"){niraFocusStop(1);return}const brk=m[0]=="b",mins=+(brk?m.slice(1):m);window.nFocus={end:Date.now()+mins*6e4,brk,mins};try{localStorage.setItem("nira-focus",JSON.stringify(window.nFocus))}catch(e){}nOT=nOT||document.title;clearInterval(nFT);nFT=setInterval(focusTick,1000);focusTick();sfx("ok");niraSay(brk?"Break time. Stretch and drink some water.":"Focus mode is on for "+mins+" minutes. I will stay quiet. All the best!",3600)}
 function niraFocusStop(manual){const f=window.nFocus;window.nFocus=null;clearInterval(nFT);try{localStorage.removeItem("nira-focus")}catch(e){}const b=$("#fbtn");if(b)b.textContent="⏱️";if(nOT){document.title=nOT;nOT=0}if(manual){niraSay("Timer stopped.",2000)}else{sfx("bell");niraSay(f&&f.brk?"Break is over. Let's get back to studying.":"Focus session complete. Take a short break.",5000)}}
 function niraSync(){if(window.state&&state.catOff){state.catOff=false;try{save()}catch(_){}}if($("#nira"))return;
-const e=document.createElement("div");e.id="nira";e.className="nira";e.innerHTML=`<div class="npanel" id="npanel"><div class="nph"><div class="nav">${nSVG("30 20 140 140",1)}</div><div><b>Sunshine</b><small>Your study assistant</small></div></div><button class="npi" data-nx="ask"><span>💬</span>Ask a doubt</button><button class="npi" data-nx="next"><span>📌</span>What should I study next?</button><button class="npi" data-nx="prog"><span>📊</span>My progress</button><button class="npi" data-nx="quiz"><span>🧠</span>Quick quiz</button><button class="npi" data-nx="meet"><span>👋</span>Meet Sunshine</button><button class="npi" data-nx="about"><span>🌐</span>About this website</button><button class="npi" data-nx="how"><span>🎯</span>How to get started</button></div><div class="nbub" id="nbub" role="status"></div><button class="nav" id="ncat" data-nx="toggle" aria-label="Open Sunshine, your study assistant">${nSVG("30 20 140 140",1)}</button><div class="ntag">Sunshine · Study assistant</div>`;document.body.append(e);
+const e=document.createElement("div");e.id="nira";e.className="nira";e.innerHTML=`<div class="npanel" id="npanel"><div class="nph"><div class="nav">${nSVG("30 20 140 140",1)}</div><div><b>Sunshine</b><small>Your study assistant</small></div></div><button class="npi" data-nx="ask"><span>💬</span>Ask a doubt</button><button class="npi" data-nx="plan"><span>📅</span>Today's plan</button><button class="npi" data-nx="pq"><span>🎯</span>PYQ practice</button><button class="npi" data-nx="weak"><span>🔁</span>Revise my mistakes</button><button class="npi" data-nx="flash"><span>⚡</span>Formula flash</button><button class="npi" data-nx="next"><span>📌</span>What should I study next?</button><button class="npi" data-nx="prog"><span>📊</span>My progress</button><button class="npi" data-nx="meet"><span>👋</span>Meet Sunshine</button><button class="npi" data-nx="about"><span>🌐</span>About this website</button><button class="npi" data-nx="how"><span>🎯</span>How to get started</button></div><div class="nbub" id="nbub" role="status"></div><button class="nav" id="ncat" data-nx="toggle" aria-label="Open Sunshine, your study assistant">${nSVG("30 20 140 140",1)}</button><div class="ntag">Sunshine · Study assistant</div>`;document.body.append(e);
 try{const f=JSON.parse(localStorage.getItem("nira-focus")||"null");if(f&&f.end>Date.now()){window.nFocus=f;nOT=document.title;nFT=setInterval(focusTick,1000);focusTick()}}catch(_){}
 let seen=1;try{seen=localStorage.getItem(NKEY)}catch(_){}
 if(!seen)setTimeout(()=>{if(!$("#nintro"))niraIntro(0)},900);
@@ -70,43 +70,25 @@ function nName(){const u=typeof user!="undefined"&&user;if(!u)return"friend";con
 function nModal(title,html){let m=nq("#nask");if(!m){m=document.createElement("div");m.id="nask";m.className="ni";document.body.append(m)}
   m.innerHTML=`<div class="nask-c" role="dialog" aria-modal="true" aria-label="${nEsc(title)}"><button class="nask-x" data-nx="close" aria-label="Close">✕</button><div class="nask-h"><div class="nask-av">${nSVG("30 20 140 140",1)}</div><b>${title}</b></div><div class="nask-b">${html}</div></div>`;const p=nq("#npanel");p&&p.classList.remove("on")}
 const nCloseAsk=()=>{const m=nq("#nask");m&&m.remove()};
-const nGoogle=t=>"https://www.google.com/search?q="+nEnc(t+" in Hindi");
+/* Google AI ko Devanagari Hindi mein jawab dene ka nirdesh. Technical terms English mein. */
+let nLastQ="",nLastAns="";
+function nPrompt(t,ans){return t+"\n\n"+(ans?"सही उत्तर: "+ans+"। ":"")+"कृपया इसे आसान देवनागरी हिंदी में छोटे steps में समझाओ। Technical terms (जैसे voltage, diode, gain) English में ही लिखो।"}
+/* naam wala tab: har baar usi tab mein khulta hai, naya popup ya naya tab nahi banta */
+function nGAI(t,ans){t=nCut(t,500);if(!t)return;nLastQ=t;nLastAns=ans||"";sfx("pop");window.open("https://www.google.com/search?udm=50&q="+nEnc(nPrompt(t,ans)),"sunshine_ai")}
 const nCut=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();if(t.length<=n)return t;const c=t.slice(0,n),i=Math.max(c.lastIndexOf(". "),c.lastIndexOf("। "));return(i>n*.5?c.slice(0,i+1):c.replace(/\s\S*$/,"")+"…")};
-async function nJSON(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
-async function nWiki(q){
-  const tries=q.split(/\s+/).length<=3?[q+" electronics",q]:[q];
-  for(const t of tries){try{const s=await nJSON("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch="+nEnc(t));const h=s.query.search[0];if(!h)continue;
-    const p=await nJSON("https://en.wikipedia.org/api/rest_v1/page/summary/"+nEnc(h.title.replace(/ /g,"_")));if(p.extract)return{title:p.title,text:nCut(p.extract,520),url:p.content_urls.desktop.page}}catch(e){}}
-  return null}
-/* Hindi mein samjhao, lekin technical shabd English mein: translate ke baad Hindi technical shabd wapas English kar do */
-const NTERMS={"प्रतिरोधक":"resistor","प्रतिरोध":"resistance","संधारित्र":"capacitor","धारिता":"capacitance","प्रेरकत्व":"inductance","प्रेरक":"inductor","डायोड":"diode","ट्रांजिस्टर":"transistor","वोल्टेज":"voltage","विभवांतर":"voltage","धारा":"current","विद्युत धारा":"current","तुलनित्र":"comparator","हिस्टैरिसीस":"hysteresis","हिस्टेरेसिस":"hysteresis","प्रवर्धक":"amplifier","एम्पलीफायर":"amplifier","दोलक":"oscillator","दोलित्र":"oscillator","आवृत्ति":"frequency","तरंग":"wave","तरंगदैर्ध्य":"wavelength","अर्धचालक":"semiconductor","चालक":"conductor","विद्युतरोधी":"insulator","विद्युत":"electric","इलेक्ट्रॉनिक्स":"electronics","इलेक्ट्रॉनिक":"electronic","परिपथ":"circuit","सर्किट":"circuit","संकेत":"signal","सिग्नल":"signal","तर्क द्वार":"logic gate","तर्क गेट":"logic gate","द्वार":"gate","फ्लिप-फ्लॉप":"flip-flop","रजिस्टर":"register","काउंटर":"counter","मल्टीप्लेक्सर":"multiplexer","माइक्रोप्रोसेसर":"microprocessor","माइक्रोकंट्रोलर":"microcontroller","स्मृति":"memory","मेमोरी":"memory","द्विआधारी":"binary","बाइनरी":"binary","अंकीय":"digital","डिजिटल":"digital","एनालॉग":"analog","अनुरूप":"analog","मॉड्यूलेशन":"modulation","आयाम":"amplitude","कला":"phase","चरण":"phase","प्रतिबाधा":"impedance","प्रत्यावर्ती":"alternating","दिष्ट":"direct","ट्रांसफार्मर":"transformer","परिणामित्र":"transformer","मोटर":"motor","जनित्र":"generator","जेनरेटर":"generator","शक्ति":"power","ऊर्जा":"energy","चुंबकीय":"magnetic","क्षेत्र":"field","आउटपुट":"output","इनपुट":"input","निर्गत":"output","निवेश":"input","लाभ":"gain","बैंडविड्थ":"bandwidth","कैरियर":"carrier","बायस":"bias","अभिनति":"bias","संचार":"communication","संतृप्ति":"saturation","कट-ऑफ":"cut-off","ऑप-एम्प":"op-amp","ओम":"Ohm","फैराड":"farad","हेनरी":"henry"};
-const NTK=Object.keys(NTERMS).sort((a,b)=>b.length-a.length);
-const nMix=t=>{let x=t;NTK.forEach(k=>{x=x.split(k).join(NTERMS[k])});return x};
-async function nHindi(t){try{const j=await nJSON("https://api.mymemory.translated.net/get?langpair=en|hi&q="+nEnc(nCut(t,480)));const x=j.responseData&&j.responseData.translatedText;return x&&!/MYMEMORY|QUERY LENGTH/i.test(x)?nMix(x):null}catch(e){return null}}
-/* hint = {en, hi, ans}: PYQ ka apna likha explanation ho to wahi pehle */
-let nLastQ="";
-const nAIbtn='<div class="nask-l"><button class="btn p" data-nx="gai">🤖 Google AI se poora jawab</button></div>';
-async function nAsk(text,hint){
-  text=nCut(text,400);if(!text)return;nLastQ=text;sfx("pop");
-  const ans=hint&&hint.ans?`<p class="nask-a">✅ Sahi jawab: <b>${nEsc(hint.ans)}</b></p>`:"";
-  const q=`<blockquote>${nEsc(text)}</blockquote>`;
-  nModal("Sunshine samjha rahi hai",q+ans+'<p class="nask-w" id="nwait">Internet se dhoondh rahi hoon... 🔍</p>');
-  let en=hint&&hint.en,hi=hint&&hint.hi,src="";
-  if(!hi&&!en){const w=await nWiki(hint&&hint.key||text);if(w){en=w.text;src=`<p class="nask-src">Source: <a target="_blank" rel="noopener" href="${w.url}">Wikipedia · ${nEsc(w.title)}</a>. Chhota summary hai, apne notes se mila lena.</p>`}}
-  if(!hi&&en)hi=await nHindi(en);
-  const box=nq("#nwait");if(!box||!nq("#nask"))return;
-  if(!hi&&!en){box.outerHTML=`<p class="nask-w">Is baar mujhe jawab nahi mila. Aap chahein to <a target="_blank" rel="noopener" href="${nGoogle(text)}">Google par dekh lein</a>.</p>${nAIbtn}`;return}
-  box.outerHTML=`<div class="nask-s"><b>📘 Samjhiye</b><p lang="hi">${nEsc(hi||en)}</p></div>${hi&&en?`<details class="nask-d"><summary>English text</summary><p>${nEsc(en)}</p></details>`:""}${src}${nAIbtn}`}
-function nAskBox(pre){nModal("Ask a doubt",`<p>Koi topic, term ya question likho. Main internet se dhoondhkar Hindi mein samjhaungi (technical terms English mein).</p><textarea id="naskq" rows="3" placeholder="e.g. What is Schmitt trigger?">${nEsc(pre||"")}</textarea><div class="nask-l"><button class="btn p" data-nx="go-ask">✨ Samjhao</button><button class="btn" data-nx="clip">📋 Use copied text</button></div><p class="nask-src">Tip: copy text from a PDF in another tab, come back here and tap "Use copied text".</p>`);const t=nq("#naskq");t&&t.focus()}
+/* PYQ ka apna likha explanation ho to modal mein dikhao, warna sidha Google AI */
+function nAsk(text,hint){nGAI(text,hint&&hint.ans)}
+function nAskBox(pre){nModal("Ask a doubt",`<p>Koi topic, term ya question likho. Google AI usse Hindi mein samjhayega (technical terms English mein).</p><textarea id="naskq" rows="3" placeholder="e.g. What is Schmitt trigger?">${nEsc(pre||"")}</textarea><div class="nask-l"><button class="btn p" data-nx="go-ask">🤖 Ask Google AI</button><button class="btn" data-nx="clip">📋 Use copied text</button></div><p class="nask-src">Tip: copy text from a PDF in another tab, come back here and tap "Use copied text".</p>`);const t=nq("#naskq");t&&t.focus()}
 /* PYQ */
 function nPYQ(id){const x=(window.PQ||PQ||[]).find(y=>y.i==id);if(!x)return;
-  const opts=x.o&&x.o.length?" Options: "+x.o.map((o,k)=>"ABCD"[k]+") "+o).join(" ; "):"";
-  nAsk(x.q+opts,{en:x.e,hi:x.eh,ans:x.a>=0&&x.o[x.a]?"ABCD"[x.a]+") "+x.o[x.a]:"",key:x.q})}
+  const opts=x.o&&x.o.length?"\n"+x.o.map((o,k)=>"ABCD"[k]+") "+o).join("\n"):"",ans=x.a>=0&&x.o[x.a]?"ABCD"[x.a]+") "+x.o[x.a]:"";
+  if(x.e||x.eh){nLastQ=nCut(x.q+opts,500);nLastAns=ans;nModal("Explanation",`<blockquote>${nEsc(x.q)}</blockquote><p class="nask-a">✅ Sahi jawab: <b>${nEsc(ans)}</b></p><div class="nask-s"><p lang="hi">${nEsc(x.eh||x.e)}</p></div><div class="nask-l"><button class="btn p" data-nx="gai">🤖 Ask Google AI</button></div>`)}
+  else nGAI(x.q+opts,ans)}
 /* next / progress / quiz */
 function nNext(){const L=Object.keys(nameOf).filter(c=>state.st[c]!=3).sort((a,b)=>cnt(b).n-cnt(a).n).slice(0,3);
   nModal("What next?",L.length?`<p>Most asked topics you have not completed:</p>${L.map(c=>`<div class="nask-s"><b>${c} ${nEsc(nameOf[c])}</b><p>${cnt(c).n} questions in past papers</p><a class="btn" href="#pyq/${c}" data-nx="close">Practise PYQs</a></div>`).join("")}<div class="nask-l"><a class="btn p" href="#syllabus" data-nx="close">Open syllabus</a></div>`:"<p>All topics are complete. Time for mock tests! 🎉</p>")}
 function nProg(){const ks=Object.keys(nameOf),done=ks.filter(c=>state.st[c]==3).length,days=state.exam?Math.ceil((new Date(state.exam)-Date.now())/864e5):0,best=state.mocks.length?Math.max(...state.mocks.map(mnet)).toFixed(1):"–";
-  nModal("My progress",`<p class="nask-big">${progress()}%</p><p>${done} of ${ks.length} topics complete<br>Mock tests: ${state.mocks.length} · Best net: ${best}${days>0?`<br>${days} days to the exam`:""}</p>`+(typeof user!="undefined"&&user?"":'<p class="nask-src">Sign in with Google to save this on every device.</p>'))}
+  nModal("My progress",`<p class="nask-big">${progress()}%</p><p>🔥 ${nStreak()} din ka streak<br>${done} of ${ks.length} topics complete<br>Mock tests: ${state.mocks.length} · Best net: ${best}${days>0?`<br>${days} days to the exam`:""}</p>`+(typeof user!="undefined"&&user?"":'<p class="nask-src">Sign in with Google to save this on every device.</p>'))}
 const NQZ=[["AND gate: output for inputs 1 and 0?",["0","1","Undefined"],0],["Unit of capacitance?",["Henry","Farad","Ohm"],1],["A diode conducts in which bias?",["Forward","Reverse","Both"],0],["Decimal 5 in binary?",["101","110","011"],0],["Ideal op-amp input impedance?",["Zero","Infinite","50 ohm"],1],["8085 is a ___ bit microprocessor.",["4","8","16"],1],["Which gate is universal?",["XOR","NAND","AND"],1],["Diodes in a bridge rectifier?",["2","4","6"],1],["PN junctions in an SCR?",["2","3","4"],1],["KCL is based on conservation of?",["Energy","Charge","Momentum"],1]];
 let nQi=-1;
 function nQuiz(){let i;do i=Math.floor(Math.random()*NQZ.length);while(i==nQi);nQi=i;const q=NQZ[i];nModal("Quick quiz",`<p><b>${nEsc(q[0])}</b></p><div class="nask-l" style="flex-direction:column">${q[1].map((o,k)=>`<button class="btn" data-nqa="${k}">${nEsc(o)}</button>`).join("")}</div><p id="nqr"></p>`)}
@@ -115,9 +97,10 @@ document.addEventListener("click",e=>{
   const qa=e.target.closest&&e.target.closest("[data-nqa]");if(qa){const q=NQZ[nQi],ok=+qa.dataset.nqa==q[2];nq("#nqr").innerHTML=(ok?"✅ Correct!":"❌ Answer: <b>"+nEsc(q[1][q[2]])+"</b>")+' <button class="btn p" data-nx="quiz">Next question</button>';sfx(ok?"ok":"pop");return}
   const b=e.target.closest&&e.target.closest("[data-nx]");if(!b)return;const k=b.dataset.nx;
   if(k=="close"){nCloseAsk();return}
-  if(k=="gai"){const u="https://www.google.com/search?udm=50&q="+nEnc(nLastQ+" (Hindi mein samjhao, technical terms English mein)");
+  if(k=="gai"){nGAI(nLastQ,nLastAns);return}
+  if(k=="gai-old"){const u="https://www.google.com/search?udm=50&q="+nEnc(nLastQ+" (Hindi mein samjhao, technical terms English mein)");
     if(innerWidth<700)window.open(u,"_blank");else{const w=Math.min(520,screen.availWidth*.4),h=screen.availHeight*.92;window.open(u,"sunshine_ai","popup=yes,width="+w+",height="+h+",left="+(screen.availLeft+screen.availWidth-w-8)+",top="+(screen.availTop+30))}return}
-  if(k=="ask")nAskBox();else if(k=="next")nNext();else if(k=="prog")nProg();else if(k=="quiz")nQuiz();
+  if(k=="ask")nAskBox();else if(k=="next")nNext();else if(k=="prog")nProg();else if(k=="quiz"||k=="pq")nPQ();else if(k=="plan")nPlan();else if(k=="weak")nWeak();else if(k=="flash")nFlash(1);else if(k=="pqn")nPQ();
   else if(k=="f25"){focusStart("25");nq("#npanel")&&nq("#npanel").classList.remove("on")}
   else if(k=="go-ask"){const t=nq("#naskq");t&&t.value.trim()&&nAsk(t.value,null)}
   else if(k=="clip"){(async()=>{try{const t=await navigator.clipboard.readText();if(t&&t.trim())nAsk(t,null);else nAskBox()}catch(e){nAskBox();const t=nq("#naskq");t&&(t.placeholder="Paste your copied text here (Ctrl+V), then tap Explain")}})()}
@@ -130,9 +113,31 @@ function nSelCheck(){const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)
   const n=s.anchorNode&&(s.anchorNode.nodeType==1?s.anchorNode:s.anchorNode.parentElement);
   if(t.length<2||t.length>600||(n&&n.closest&&n.closest("#nira,#nask,#nintro,input,textarea,.nsel")))return nSelHide();
   nSelTxt=t;const r=s.getRangeAt(0).getBoundingClientRect();if(!r.width&&!r.height)return nSelHide();
-  if(!nSelBtn){nSelBtn=document.createElement("button");nSelBtn.type="button";nSelBtn.className="nsel";nSelBtn.textContent="🌞 Ask Sunshine";
-    nSelBtn.addEventListener("pointerdown",e=>e.preventDefault());nSelBtn.addEventListener("click",e=>{e.stopPropagation();const t=nSelTxt;nSelHide();getSelection().removeAllRanges();nAsk(t,null)});document.body.append(nSelBtn)}
+  if(!nSelBtn){nSelBtn=document.createElement("button");nSelBtn.type="button";nSelBtn.className="nsel";nSelBtn.textContent="🤖 Ask Google AI";
+    nSelBtn.addEventListener("pointerdown",e=>e.preventDefault());nSelBtn.addEventListener("click",e=>{e.stopPropagation();const t=nSelTxt;nSelHide();getSelection().removeAllRanges();nGAI(t)});document.body.append(nSelBtn)}
   const w=nSelBtn.offsetWidth||120;nSelBtn.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";
   nSelBtn.style.top=Math.min(innerHeight-46,r.bottom+10)+"px"}
 document.addEventListener("selectionchange",()=>{clearTimeout(nSelT);nSelT=setTimeout(nSelCheck,260)});
 addEventListener("scroll",nSelHide,{passive:true});
+
+/* ================= Sunshine ke kaam ================= */
+const nTopics=()=>Object.keys(nameOf).filter(c=>state.st[c]!=3).sort((a,b)=>cnt(b).n-cnt(a).n);
+function nStreak(){try{const f=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),k="nira-days",a=JSON.parse(localStorage.getItem(k)||"[]"),c=new Date();if(!a.includes(f(c))){a.push(f(c));localStorage.setItem(k,JSON.stringify(a.slice(-90)))}let n=0;while(a.includes(f(c))){n++;c.setDate(c.getDate()-1)}return n}catch(e){return 1}}
+function nPlan(){const L=nTopics().slice(0,3),days=state.exam?Math.ceil((new Date(state.exam)-Date.now())/864e5):0,hrs=state.hrs||6;
+  nModal("Today's plan",`<p>${nEsc(nName())}, ${hrs} ghante hain to ye plan:${days>0?` (exam mein ${days} din)`:""}</p>`+(L.length?`<div class="nask-s"><b>📚 Study</b>${L.map(c=>`<p>• ${c} ${nEsc(nameOf[c])} <span class="nask-src">(${cnt(c).n} PYQs)</span></p>`).join("")}</div><div class="nask-s"><b>🎯 Practice</b><p>• In topics ke 10 PYQs</p><p>• 1 formula flash ⚡</p></div>`:"<p>Saare topics complete! Aaj ek mock test do. 🎉</p>")+`<div class="nask-l"><a class="btn p" href="#syllabus" data-nx="close">Open syllabus</a><button class="btn" data-nx="pq">🎯 PYQ practice</button></div>`)}
+/* PYQ practice: abhi tak na kiye hue sawaal, jawab save hota hai */
+let nPQid=null;
+function nPQ(){const pool=(window.PQ||PQ||[]).filter(x=>x.c&&x.o&&x.o.length&&x.a>=0);if(!pool.length){nModal("PYQ practice","<p>PYQs load ho rahe hain. Ek baar PYQ page kholo, phir dobara try karo.</p>");return}
+  const fresh=pool.filter(x=>state.pq[x.i]===undefined),x=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length||pool.length))];nPQid=x.i;
+  nModal("PYQ practice",`<p><b>${nEsc(x.q)}</b></p><div class="nask-l" style="flex-direction:column">${x.o.map((o,k)=>`<button class="btn" data-npq="${k}"><b>${"ABCD"[k]}</b> &nbsp;${nEsc(o)}</button>`).join("")}</div><p id="nqr"></p><p class="nask-src">${x.p} · Q${x.n}${x.c?" · "+x.c+" "+nEsc(nameOf[x.c]||""):""}</p>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-npq]");if(!b)return;e.stopPropagation();
+  const x=(window.PQ||PQ).find(y=>y.i==nPQid),k=+b.dataset.npq,ok=k==x.a;state.pq[x.i]=k;try{save()}catch(_){}
+  document.querySelectorAll("[data-npq]").forEach((u,i)=>{u.disabled=true;if(i==x.a)u.style.outline="2px solid #22c55e";else if(i==k)u.style.outline="2px solid #ef4444"});
+  nLastQ=nCut(x.q+"\n"+x.o.map((o,i)=>"ABCD"[i]+") "+o).join("\n"),500);nLastAns="ABCD"[x.a]+") "+x.o[x.a];sfx(ok?"ok":"pop");
+  $("#nqr").innerHTML=(ok?"✅ Correct!":"❌ Sahi jawab: <b>"+"ABCD"[x.a]+") "+nEsc(x.o[x.a])+"</b>")+(x.eh||x.e?`<span class="nask-s" style="display:block"><span lang="hi">${nEsc(x.eh||x.e)}</span></span>`:"")+'<span class="nask-l" style="display:flex"><button class="btn p" data-nx="pqn">Next ➜</button><button class="btn" data-nx="gai">🤖 Ask Google AI</button></span>'},true);
+function nWeak(){const bad=(window.PQ||PQ||[]).filter(x=>state.pq[x.i]!==undefined&&state.pq[x.i]>=0&&state.pq[x.i]!=x.a),g={};bad.forEach(x=>{if(x.c)(g[x.c]=g[x.c]||[]).push(x)});const ks=Object.keys(g).sort((a,b)=>g[b].length-g[a].length).slice(0,6);
+  nModal("Revise my mistakes",bad.length?`<p>${bad.length} sawaal galat hue. Inhe dobara karo:</p>${ks.map(c=>`<div class="nask-s"><b>${c} ${nEsc(nameOf[c]||"")}</b> <span class="nask-src">· ${g[c].length} galat</span><br><a class="btn" href="#pyq/${c}" data-nx="close" style="margin-top:6px;display:inline-block">Practise now</a></div>`).join("")}`:"<p>Abhi koi galti nahi mili. Pehle kuch PYQs solve karo, phir main yahan galtiyan ginungi. 💪</p>")}
+let nFi=-1;
+function nFlash(rev){const A=[];(typeof F!="undefined"?F:[]).forEach(g=>g[1].forEach(i=>A.push([g[0],i[0],i[1]])));if(!A.length)return;let i;do i=Math.floor(Math.random()*A.length);while(i==nFi&&A.length>1);nFi=i;const f=A[i];
+  nModal("Formula flash",`<p class="nask-src">${nEsc(f[0])}</p><p><b>${nEsc(f[1])}</b></p><p class="nask-s" id="nfa" style="display:none"><code>${nEsc(f[2])}</code></p><div class="nask-l"><button class="btn" onclick="this.parentNode.previousSibling.style.display='block';this.remove()">👁 Show formula</button><button class="btn p" data-nx="flash">Next ➜</button></div>`)}
+setTimeout(()=>{const n=nStreak();if(n>=2&&!sessionStorage.getItem("nira-st")){try{sessionStorage.setItem("nira-st","1")}catch(_){}setTimeout(()=>niraSay("🔥 "+n+" din se lagatar padh rahe ho! Bahut badhiya.",4000),4200)}},0);
